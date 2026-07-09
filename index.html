@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workout Meal Recommender</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="input-window" class="planner app-window" aria-labelledby="app-title">
+        <div class="planner__header">
+          <div>
+            <p class="eyebrow">Forge the feed</p>
+            <h1 id="app-title">Workout Meal Recommender</h1>
+          </div>
+        </div>
+
+        <details class="customisation">
+          <summary>Customisation</summary>
+          <label class="theme-toggle">
+            <input id="themeToggle" name="themeToggle" type="checkbox" />
+            <span>Dark mode</span>
+          </label>
+        </details>
+
+        <form id="recommendation-form" class="controls">
+          <fieldset>
+            <legend>Workout</legend>
+            <label>
+              Workout type
+              <select id="workoutType" name="workoutType">
+                <option value="strength">Strength</option>
+                <option value="hypertrophy">Hypertrophy</option>
+                <option value="hiit">HIIT</option>
+                <option value="endurance">Running / cycling</option>
+                <option value="sport">Sport</option>
+                <option value="recovery">Yoga / recovery</option>
+              </select>
+            </label>
+
+            <label>
+              Duration
+              <select id="duration" name="duration">
+                <option value="30">30 minutes</option>
+                <option value="45" selected>45 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="90">90+ minutes</option>
+              </select>
+            </label>
+
+            <label>
+              Intensity
+              <select id="intensity" name="intensity">
+                <option value="low">Low</option>
+                <option value="moderate" selected>Moderate</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Timing</legend>
+            <label>
+              Meal timing
+              <select id="mealTiming" name="mealTiming">
+                <option value="pre">Before workout</option>
+                <option value="post" selected>After workout</option>
+                <option value="training-day">Training day meal</option>
+              </select>
+            </label>
+
+            <label>
+              Time window
+              <select id="timeWindow" name="timeWindow">
+                <option value="under-30">Under 30 minutes</option>
+                <option value="30-90" selected>30-90 minutes</option>
+                <option value="2-plus">2+ hours</option>
+                <option value="later">Later today</option>
+              </select>
+            </label>
+
+            <label>
+              Meal size
+              <select id="mealSize" name="mealSize">
+                <option value="snack">Snack</option>
+                <option value="quick" selected>Quick meal</option>
+                <option value="full">Full meal</option>
+                <option value="prep">Meal prep</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Personal filters</legend>
+            <label>
+              Goal
+              <select id="goal" name="goal">
+                <option value="muscle">Build muscle</option>
+                <option value="fat-loss">Lose fat</option>
+                <option value="endurance">Improve endurance</option>
+                <option value="maintenance" selected>Maintain fitness</option>
+                <option value="recovery">Recover better</option>
+              </select>
+            </label>
+
+            <label>
+              Diet
+              <select id="diet" name="diet">
+                <option value="omnivore" selected>Omnivore</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="pescatarian">Pescatarian</option>
+              </select>
+            </label>
+
+            <label>
+              Prep time
+              <select id="prepTime" name="prepTime">
+                <option value="10">10 minutes</option>
+                <option value="20" selected>20 minutes</option>
+                <option value="35">35 minutes</option>
+                <option value="60">Any</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="checks">
+            <legend>Restrictions</legend>
+            <label><input type="checkbox" name="restriction" value="dairy" /> Dairy-free</label>
+            <label><input type="checkbox" name="restriction" value="gluten" /> Gluten-free</label>
+            <label><input type="checkbox" name="restriction" value="nuts" /> Nut-free</label>
+            <label><input type="checkbox" name="restriction" value="eggs" /> Egg-free</label>
+          </fieldset>
+
+          <fieldset class="shopping-list">
+            <legend>Shopping list</legend>
+            <label>
+              Optional upload
+              <input id="shoppingList" name="shoppingList" type="file" accept=".txt,.csv,text/plain,text/csv" />
+            </label>
+            <p id="shopping-status" class="shopping-status">No shopping list uploaded.</p>
+          </fieldset>
+
+          <div class="form-actions">
+            <button id="submit-button" class="primary-button" type="submit">Show meal results</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results-window" class="results app-window" aria-labelledby="results-title" hidden>
+        <div class="results__header">
+          <div>
+            <p class="eyebrow">Rations selected</p>
+            <h2 id="results-title">Best matches</h2>
+          </div>
+          <div class="results-actions">
+            <div class="scorecard" aria-live="polite">
+              <span id="match-count">0</span>
+              <small>matches</small>
+            </div>
+            <button id="edit-button" class="ghost-button" type="button">Edit inputs</button>
+            <button id="reset-button" class="ghost-button" type="button">Start again</button>
+          </div>
+        </div>
+
+        <div id="insight" class="insight" aria-live="polite"></div>
+        <div id="workout-summary" class="summary-panel"></div>
+        <div class="disclaimer">
+          Nutrition values are estimates for fitness support only. This app does not provide medical or clinical nutrition advice.
+        </div>
+        <div id="missing-shopping-list" class="missing-list"></div>
+        <div id="meal-results" class="meal-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
